@@ -24,6 +24,10 @@ class CourtCase extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function hearings(){
+        return $this->hasMany(Hearing::class);
+    }
+
     protected function casts(): array
     {
         return [

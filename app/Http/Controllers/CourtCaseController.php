@@ -10,9 +10,11 @@ class CourtCaseController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
+       $cases = $request->user()->courtCases()->withCount('hearings')->orderBy('created_at', 'desc')->paginate(10);
+       return view('cases.index', compact('cases'));
     }
 
     /**
